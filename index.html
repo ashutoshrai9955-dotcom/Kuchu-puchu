@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Simran ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background: linear-gradient(-45deg,#141e30,#243b55,#ff416c,#ff4b2b);
+  background-size:400% 400%;
+  animation:bgMove 10s infinite ease;
+}
+
+@keyframes bgMove{
+  0%{background-position:0 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0 50%}
+}
+
+/* scenes */
+.scene{
+  position:absolute;
+  text-align:center;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* text styles */
+.big{
+  font-size:40px;
+  font-weight:700;
+}
+
+.line{
+  font-size:20px;
+  margin-top:15px;
+}
+
+.toy{
+  width:170px;
+  animation:bounce 2s infinite;
+  cursor:pointer;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+
+/* buttons */
+.btns{
+  margin-top:25px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.yes{ background:#ff4d6d; color:white; }
+.no{ background:white; color:black; }
+
+button:hover{ transform:scale(1.1); }
+
+/* hearts */
+.heart{
+  position:absolute;
+  animation:float 5s linear forwards;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-500px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 music -->
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/05/09/audio_6e7c7bcd0a.mp3?filename=romantic-piano-ambient-145566.mp3">
+</audio>
+
+<!-- Scene 1 -->
+<div id="s1" class="scene show">
+  <div class="big">Hi Simran ❤️</div>
+</div>
+
+<!-- Scene 2 -->
+<div id="s2" class="scene">
+  <div class="line">I made something special just for you ✨</div>
+</div>
+
+<!-- Scene 3 Labubu -->
+<div id="s3" class="scene">
+  <img src="labubu.png" class="toy" onclick="talk()">
+  <div class="line">Tap me 🧸</div>
+</div>
+
+<!-- Scene 4 -->
+<div id="s4" class="scene">
+  <div class="line">Since you came into my life, everything feels beautiful 💕</div>
+</div>
+
+<!-- Scene 5 Proposal -->
+<div id="s5" class="scene">
+  <div class="big">Will you be mine forever?</div>
+  <div class="btns">
+    <button class="yes" onclick="yes()">Yes 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 😅</button>
+  </div>
+</div>
+
+<script>
+
+/* auto scene change */
+let scenes=["s1","s2","s3","s4","s5"];
+let i=0;
+
+setInterval(()=>{
+  if(i<scenes.length-1){
+    document.getElementById(scenes[i]).classList.remove("show");
+    i++;
+    document.getElementById(scenes[i]).classList.add("show");
+  }
+},2500);
+
+/* toy click */
+function talk(){
+  alert("Simran, I Love You ❤️🌹");
+}
+
+/* yes hearts */
+function yes(){
+  for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+  alert("You made me the happiest person ❤️");
+}
+
+/* no button run */
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+/* mobile music start */
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+</script>
+
+</body>
+</html>
